@@ -1,0 +1,19 @@
+# never commit data, weights or run outputs
+data/
+weights/
+checkpoints/
+wandb/
+outputs/
+*.tif
+*.tiff
+*.pt
+*.pth
+*.ckpt
+*.h5
+# python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# keep split files (C2) in git
+!splits/
