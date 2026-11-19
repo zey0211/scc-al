@@ -1,0 +1,769 @@
+split,set,class_id,class,pixels
+1,query_pool,1,Orange tile,8917
+1,query_pool,2,Dark tile,230
+1,query_pool,3,Slate,263
+1,query_pool,4,Clear fiber cement,2407
+1,query_pool,5,Dark fiber cement,5423
+1,query_pool,6,Sheet metal - dark painted sheet metal,5051
+1,query_pool,7,Clear painted sheet metal,6163
+1,query_pool,8,Dark asphalt,5421
+1,query_pool,9,Red asphalt,1796
+1,query_pool,10,Beige asphalt,83
+1,query_pool,11,Green painted asphalt,534
+1,query_pool,12,White road marking,885
+1,query_pool,13,Cement,3771
+1,query_pool,14,Brown paving stone,2763
+1,query_pool,15,Clear paving stone,2360
+1,query_pool,16,Clear plastic cover,372
+1,query_pool,17,Synthetic track,2893
+1,query_pool,18,Synthetic grass,13974
+1,query_pool,19,Healthy grass,5291
+1,query_pool,20,Stressed grass,6821
+1,query_pool,21,Tree,10055
+1,query_pool,22,Bare soil,15747
+1,query_pool,23,Gravels,4303
+1,query_pool,24,Rocks,4298
+1,query_pool,25,Green porous concrete,801
+1,query_pool,26,Red porous concrete,998
+1,query_pool,27,Seaweed,1123
+1,query_pool,28,Water - swimming pool,533
+1,query_pool,29,Water,5561
+1,query_pool,30,Sorgho,4940
+1,query_pool,31,Wheat,41056
+1,query_pool,32,Field bean,14686
+1,validation,1,Orange tile,1786
+1,validation,2,Dark tile,146
+1,validation,3,Slate,446
+1,validation,4,Clear fiber cement,1679
+1,validation,5,Dark fiber cement,808
+1,validation,6,Sheet metal - dark painted sheet metal,568
+1,validation,7,Clear painted sheet metal,930
+1,validation,8,Dark asphalt,885
+1,validation,9,Red asphalt,169
+1,validation,10,Beige asphalt,83
+1,validation,11,Green painted asphalt,105
+1,validation,12,White road marking,89
+1,validation,13,Cement,1043
+1,validation,14,Brown paving stone,456
+1,validation,15,Clear paving stone,605
+1,validation,16,Clear plastic cover,1213
+1,validation,17,Synthetic track,840
+1,validation,18,Synthetic grass,1516
+1,validation,19,Healthy grass,747
+1,validation,20,Stressed grass,888
+1,validation,21,Tree,1856
+1,validation,22,Bare soil,1689
+1,validation,23,Gravels,438
+1,validation,24,Rocks,746
+1,validation,25,Green porous concrete,1073
+1,validation,26,Red porous concrete,383
+1,validation,27,Seaweed,246
+1,validation,28,Water - swimming pool,269
+1,validation,29,Water,945
+1,validation,30,Sorgho,3685
+1,validation,31,Wheat,9075
+1,validation,32,Field bean,3907
+1,test,1,Orange tile,4713
+1,test,2,Dark tile,160
+1,test,3,Slate,1698
+1,test,4,Clear fiber cement,1827
+1,test,5,Dark fiber cement,2802
+1,test,6,Sheet metal - dark painted sheet metal,3854
+1,test,7,Clear painted sheet metal,3635
+1,test,8,Dark asphalt,4937
+1,test,9,Red asphalt,867
+1,test,10,Beige asphalt,232
+1,test,11,Green painted asphalt,622
+1,test,12,White road marking,449
+1,test,13,Cement,2091
+1,test,14,Brown paving stone,2132
+1,test,15,Clear paving stone,1725
+1,test,16,Clear plastic cover,1087
+1,test,17,Synthetic track,4866
+1,test,18,Synthetic grass,6706
+1,test,19,Healthy grass,6229
+1,test,20,Stressed grass,3978
+1,test,21,Tree,5120
+1,test,22,Bare soil,10662
+1,test,23,Gravels,2541
+1,test,24,Rocks,2231
+1,test,25,Green porous concrete,0
+1,test,26,Red porous concrete,350
+1,test,27,Seaweed,597
+1,test,28,Water - swimming pool,3648
+1,test,29,Water,6070
+1,test,30,Sorgho,9200
+1,test,31,Wheat,39734
+1,test,32,Field bean,26636
+2,query_pool,1,Orange tile,8234
+2,query_pool,2,Dark tile,250
+2,query_pool,3,Slate,263
+2,query_pool,4,Clear fiber cement,452
+2,query_pool,5,Dark fiber cement,5158
+2,query_pool,6,Sheet metal - dark painted sheet metal,4256
+2,query_pool,7,Clear painted sheet metal,6198
+2,query_pool,8,Dark asphalt,7069
+2,query_pool,9,Red asphalt,1586
+2,query_pool,10,Beige asphalt,83
+2,query_pool,11,Green painted asphalt,778
+2,query_pool,12,White road marking,594
+2,query_pool,13,Cement,3676
+2,query_pool,14,Brown paving stone,1333
+2,query_pool,15,Clear paving stone,1815
+2,query_pool,16,Clear plastic cover,1213
+2,query_pool,17,Synthetic track,5501
+2,query_pool,18,Synthetic grass,13974
+2,query_pool,19,Healthy grass,7588
+2,query_pool,20,Stressed grass,7199
+2,query_pool,21,Tree,10712
+2,query_pool,22,Bare soil,15594
+2,query_pool,23,Gravels,4636
+2,query_pool,24,Rocks,3858
+2,query_pool,25,Green porous concrete,291
+2,query_pool,26,Red porous concrete,383
+2,query_pool,27,Seaweed,1145
+2,query_pool,28,Water - swimming pool,327
+2,query_pool,29,Water,5560
+2,query_pool,30,Sorgho,3685
+2,query_pool,31,Wheat,52872
+2,query_pool,32,Field bean,14686
+2,validation,1,Orange tile,949
+2,validation,2,Dark tile,56
+2,validation,3,Slate,446
+2,validation,4,Clear fiber cement,1679
+2,validation,5,Dark fiber cement,1138
+2,validation,6,Sheet metal - dark painted sheet metal,571
+2,validation,7,Clear painted sheet metal,934
+2,validation,8,Dark asphalt,731
+2,validation,9,Red asphalt,300
+2,validation,10,Beige asphalt,39
+2,validation,11,Green painted asphalt,98
+2,validation,12,White road marking,289
+2,validation,13,Cement,464
+2,validation,14,Brown paving stone,1382
+2,validation,15,Clear paving stone,469
+2,validation,16,Clear plastic cover,455
+2,validation,17,Synthetic track,1137
+2,validation,18,Synthetic grass,1516
+2,validation,19,Healthy grass,885
+2,validation,20,Stressed grass,968
+2,validation,21,Tree,1115
+2,validation,22,Bare soil,1686
+2,validation,23,Gravels,446
+2,validation,24,Rocks,746
+2,validation,25,Green porous concrete,782
+2,validation,26,Red porous concrete,350
+2,validation,27,Seaweed,219
+2,validation,28,Water - swimming pool,437
+2,validation,29,Water,2507
+2,validation,30,Sorgho,4940
+2,validation,31,Wheat,8350
+2,validation,32,Field bean,3907
+2,test,1,Orange tile,6233
+2,test,2,Dark tile,230
+2,test,3,Slate,1698
+2,test,4,Clear fiber cement,3782
+2,test,5,Dark fiber cement,2737
+2,test,6,Sheet metal - dark painted sheet metal,4646
+2,test,7,Clear painted sheet metal,3596
+2,test,8,Dark asphalt,3443
+2,test,9,Red asphalt,946
+2,test,10,Beige asphalt,276
+2,test,11,Green painted asphalt,385
+2,test,12,White road marking,540
+2,test,13,Cement,2765
+2,test,14,Brown paving stone,2636
+2,test,15,Clear paving stone,2406
+2,test,16,Clear plastic cover,1004
+2,test,17,Synthetic track,1961
+2,test,18,Synthetic grass,6706
+2,test,19,Healthy grass,3794
+2,test,20,Stressed grass,3520
+2,test,21,Tree,5204
+2,test,22,Bare soil,10818
+2,test,23,Gravels,2200
+2,test,24,Rocks,2671
+2,test,25,Green porous concrete,801
+2,test,26,Red porous concrete,998
+2,test,27,Seaweed,602
+2,test,28,Water - swimming pool,3686
+2,test,29,Water,4509
+2,test,30,Sorgho,9200
+2,test,31,Wheat,28643
+2,test,32,Field bean,26636
+3,query_pool,1,Orange tile,8524
+3,query_pool,2,Dark tile,160
+3,query_pool,3,Slate,263
+3,query_pool,4,Clear fiber cement,1827
+3,query_pool,5,Dark fiber cement,4573
+3,query_pool,6,Sheet metal - dark painted sheet metal,5394
+3,query_pool,7,Clear painted sheet metal,5348
+3,query_pool,8,Dark asphalt,6037
+3,query_pool,9,Red asphalt,1299
+3,query_pool,10,Beige asphalt,39
+3,query_pool,11,Green painted asphalt,450
+3,query_pool,12,White road marking,749
+3,query_pool,13,Cement,2763
+3,query_pool,14,Brown paving stone,2336
+3,query_pool,15,Clear paving stone,1699
+3,query_pool,16,Clear plastic cover,372
+3,query_pool,17,Synthetic track,2818
+3,query_pool,18,Synthetic grass,6706
+3,query_pool,19,Healthy grass,5247
+3,query_pool,20,Stressed grass,6539
+3,query_pool,21,Tree,5360
+3,query_pool,22,Bare soil,15561
+3,query_pool,23,Gravels,3848
+3,query_pool,24,Rocks,3967
+3,query_pool,25,Green porous concrete,339
+3,query_pool,26,Red porous concrete,1025
+3,query_pool,27,Seaweed,872
+3,query_pool,28,Water - swimming pool,425
+3,query_pool,29,Water,5861
+3,query_pool,30,Sorgho,4940
+3,query_pool,31,Wheat,49391
+3,query_pool,32,Field bean,6826
+3,validation,1,Orange tile,1259
+3,validation,2,Dark tile,146
+3,validation,3,Slate,446
+3,validation,4,Clear fiber cement,1679
+3,validation,5,Dark fiber cement,1138
+3,validation,6,Sheet metal - dark painted sheet metal,758
+3,validation,7,Clear painted sheet metal,1199
+3,validation,8,Dark asphalt,940
+3,validation,9,Red asphalt,251
+3,validation,10,Beige asphalt,83
+3,validation,11,Green painted asphalt,101
+3,validation,12,White road marking,150
+3,validation,13,Cement,553
+3,validation,14,Brown paving stone,681
+3,validation,15,Clear paving stone,876
+3,validation,16,Clear plastic cover,1213
+3,validation,17,Synthetic track,840
+3,validation,18,Synthetic grass,5660
+3,validation,19,Healthy grass,1357
+3,validation,20,Stressed grass,1050
+3,validation,21,Tree,1856
+3,validation,22,Bare soil,2700
+3,validation,23,Gravels,586
+3,validation,24,Rocks,637
+3,validation,25,Green porous concrete,753
+3,validation,26,Red porous concrete,383
+3,validation,27,Seaweed,246
+3,validation,28,Water - swimming pool,358
+3,validation,29,Water,1078
+3,validation,30,Sorgho,3685
+3,validation,31,Wheat,8350
+3,validation,32,Field bean,11767
+3,test,1,Orange tile,5633
+3,test,2,Dark tile,230
+3,test,3,Slate,1698
+3,test,4,Clear fiber cement,2407
+3,test,5,Dark fiber cement,3322
+3,test,6,Sheet metal - dark painted sheet metal,3321
+3,test,7,Clear painted sheet metal,4181
+3,test,8,Dark asphalt,4266
+3,test,9,Red asphalt,1282
+3,test,10,Beige asphalt,276
+3,test,11,Green painted asphalt,710
+3,test,12,White road marking,524
+3,test,13,Cement,3589
+3,test,14,Brown paving stone,2334
+3,test,15,Clear paving stone,2115
+3,test,16,Clear plastic cover,1087
+3,test,17,Synthetic track,4941
+3,test,18,Synthetic grass,9830
+3,test,19,Healthy grass,5663
+3,test,20,Stressed grass,4098
+3,test,21,Tree,9815
+3,test,22,Bare soil,9837
+3,test,23,Gravels,2848
+3,test,24,Rocks,2671
+3,test,25,Green porous concrete,782
+3,test,26,Red porous concrete,323
+3,test,27,Seaweed,848
+3,test,28,Water - swimming pool,3667
+3,test,29,Water,5637
+3,test,30,Sorgho,9200
+3,test,31,Wheat,32124
+3,test,32,Field bean,26636
+4,query_pool,1,Orange tile,9523
+4,query_pool,2,Dark tile,250
+4,query_pool,3,Slate,263
+4,query_pool,4,Clear fiber cement,1827
+4,query_pool,5,Dark fiber cement,5395
+4,query_pool,6,Sheet metal - dark painted sheet metal,4376
+4,query_pool,7,Clear painted sheet metal,5580
+4,query_pool,8,Dark asphalt,6799
+4,query_pool,9,Red asphalt,1733
+4,query_pool,10,Beige asphalt,101
+4,query_pool,11,Green painted asphalt,744
+4,query_pool,12,White road marking,713
+4,query_pool,13,Cement,2921
+4,query_pool,14,Brown paving stone,2653
+4,query_pool,15,Clear paving stone,2276
+4,query_pool,16,Clear plastic cover,1115
+4,query_pool,17,Synthetic track,5129
+4,query_pool,18,Synthetic grass,8222
+4,query_pool,19,Healthy grass,7296
+4,query_pool,20,Stressed grass,4899
+4,query_pool,21,Tree,7825
+4,query_pool,22,Bare soil,16887
+4,query_pool,23,Gravels,4500
+4,query_pool,24,Rocks,3789
+4,query_pool,25,Green porous concrete,1073
+4,query_pool,26,Red porous concrete,713
+4,query_pool,27,Seaweed,785
+4,query_pool,28,Water - swimming pool,360
+4,query_pool,29,Water,6659
+4,query_pool,30,Sorgho,3685
+4,query_pool,31,Wheat,53678
+4,query_pool,32,Field bean,3907
+4,validation,1,Orange tile,1261
+4,validation,2,Dark tile,104
+4,validation,3,Slate,446
+4,validation,4,Clear fiber cement,1679
+4,validation,5,Dark fiber cement,770
+4,validation,6,Sheet metal - dark painted sheet metal,763
+4,validation,7,Clear painted sheet metal,1199
+4,validation,8,Dark asphalt,906
+4,validation,9,Red asphalt,242
+4,validation,10,Beige asphalt,39
+4,validation,11,Green painted asphalt,134
+4,validation,12,White road marking,179
+4,validation,13,Cement,1884
+4,validation,14,Brown paving stone,902
+4,validation,15,Clear paving stone,689
+4,validation,16,Clear plastic cover,344
+4,validation,17,Synthetic track,1211
+4,validation,18,Synthetic grass,6387
+4,validation,19,Healthy grass,1258
+4,validation,20,Stressed grass,3183
+4,validation,21,Tree,1520
+4,validation,22,Bare soil,2776
+4,validation,23,Gravels,584
+4,validation,24,Rocks,1255
+4,validation,25,Green porous concrete,339
+4,validation,26,Red porous concrete,345
+4,validation,27,Seaweed,197
+4,validation,28,Water - swimming pool,357
+4,validation,29,Water,2073
+4,validation,30,Sorgho,4940
+4,validation,31,Wheat,9075
+4,validation,32,Field bean,11767
+4,test,1,Orange tile,4632
+4,test,2,Dark tile,182
+4,test,3,Slate,1698
+4,test,4,Clear fiber cement,2407
+4,test,5,Dark fiber cement,2868
+4,test,6,Sheet metal - dark painted sheet metal,4334
+4,test,7,Clear painted sheet metal,3949
+4,test,8,Dark asphalt,3538
+4,test,9,Red asphalt,857
+4,test,10,Beige asphalt,258
+4,test,11,Green painted asphalt,383
+4,test,12,White road marking,531
+4,test,13,Cement,2100
+4,test,14,Brown paving stone,1796
+4,test,15,Clear paving stone,1725
+4,test,16,Clear plastic cover,1213
+4,test,17,Synthetic track,2259
+4,test,18,Synthetic grass,7587
+4,test,19,Healthy grass,3713
+4,test,20,Stressed grass,3605
+4,test,21,Tree,7686
+4,test,22,Bare soil,8435
+4,test,23,Gravels,2198
+4,test,24,Rocks,2231
+4,test,25,Green porous concrete,462
+4,test,26,Red porous concrete,673
+4,test,27,Seaweed,984
+4,test,28,Water - swimming pool,3733
+4,test,29,Water,3844
+4,test,30,Sorgho,9200
+4,test,31,Wheat,27112
+4,test,32,Field bean,29555
+5,query_pool,1,Orange tile,8106
+5,query_pool,2,Dark tile,202
+5,query_pool,3,Slate,263
+5,query_pool,4,Clear fiber cement,2131
+5,query_pool,5,Dark fiber cement,4609
+5,query_pool,6,Sheet metal - dark painted sheet metal,3342
+5,query_pool,7,Clear painted sheet metal,5580
+5,query_pool,8,Dark asphalt,6030
+5,query_pool,9,Red asphalt,1351
+5,query_pool,10,Beige asphalt,39
+5,query_pool,11,Green painted asphalt,622
+5,query_pool,12,White road marking,746
+5,query_pool,13,Cement,3692
+5,query_pool,14,Brown paving stone,1742
+5,query_pool,15,Clear paving stone,2446
+5,query_pool,16,Clear plastic cover,1115
+5,query_pool,17,Synthetic track,3099
+5,query_pool,18,Synthetic grass,3443
+5,query_pool,19,Healthy grass,6085
+5,query_pool,20,Stressed grass,5985
+5,query_pool,21,Tree,8761
+5,query_pool,22,Bare soil,7188
+5,query_pool,23,Gravels,3255
+5,query_pool,24,Rocks,3137
+5,query_pool,25,Green porous concrete,1121
+5,query_pool,26,Red porous concrete,1025
+5,query_pool,27,Seaweed,996
+5,query_pool,28,Water - swimming pool,412
+5,query_pool,29,Water,5810
+5,query_pool,30,Sorgho,4940
+5,query_pool,31,Wheat,43797
+5,query_pool,32,Field bean,14686
+5,validation,1,Orange tile,1285
+5,validation,2,Dark tile,104
+5,validation,3,Slate,446
+5,validation,4,Clear fiber cement,1375
+5,validation,5,Dark fiber cement,943
+5,validation,6,Sheet metal - dark painted sheet metal,2507
+5,validation,7,Clear painted sheet metal,888
+5,validation,8,Dark asphalt,913
+5,validation,9,Red asphalt,403
+5,validation,10,Beige asphalt,101
+5,validation,11,Green painted asphalt,157
+5,validation,12,White road marking,126
+5,validation,13,Cement,565
+5,validation,14,Brown paving stone,1530
+5,validation,15,Clear paving stone,425
+5,validation,16,Clear plastic cover,344
+5,validation,17,Synthetic track,971
+5,validation,18,Synthetic grass,6706
+5,validation,19,Healthy grass,1133
+5,validation,20,Stressed grass,1008
+5,validation,21,Tree,1439
+5,validation,22,Bare soil,10229
+5,validation,23,Gravels,1214
+5,validation,24,Rocks,848
+5,validation,25,Green porous concrete,291
+5,validation,26,Red porous concrete,383
+5,validation,27,Seaweed,219
+5,validation,28,Water - swimming pool,356
+5,validation,29,Water,1794
+5,validation,30,Sorgho,3685
+5,validation,31,Wheat,10466
+5,validation,32,Field bean,3907
+5,test,1,Orange tile,6025
+5,test,2,Dark tile,230
+5,test,3,Slate,1698
+5,test,4,Clear fiber cement,2407
+5,test,5,Dark fiber cement,3481
+5,test,6,Sheet metal - dark painted sheet metal,3624
+5,test,7,Clear painted sheet metal,4260
+5,test,8,Dark asphalt,4300
+5,test,9,Red asphalt,1078
+5,test,10,Beige asphalt,258
+5,test,11,Green painted asphalt,482
+5,test,12,White road marking,551
+5,test,13,Cement,2648
+5,test,14,Brown paving stone,2079
+5,test,15,Clear paving stone,1819
+5,test,16,Clear plastic cover,1213
+5,test,17,Synthetic track,4529
+5,test,18,Synthetic grass,12047
+5,test,19,Healthy grass,5049
+5,test,20,Stressed grass,4694
+5,test,21,Tree,6831
+5,test,22,Bare soil,10681
+5,test,23,Gravels,2813
+5,test,24,Rocks,3290
+5,test,25,Green porous concrete,462
+5,test,26,Red porous concrete,323
+5,test,27,Seaweed,751
+5,test,28,Water - swimming pool,3682
+5,test,29,Water,4972
+5,test,30,Sorgho,9200
+5,test,31,Wheat,35602
+5,test,32,Field bean,26636
+6,query_pool,1,Orange tile,7605
+6,query_pool,2,Dark tile,182
+6,query_pool,3,Slate,446
+6,query_pool,4,Clear fiber cement,1770
+6,query_pool,5,Dark fiber cement,4149
+6,query_pool,6,Sheet metal - dark painted sheet metal,4629
+6,query_pool,7,Clear painted sheet metal,4437
+6,query_pool,8,Dark asphalt,5600
+6,query_pool,9,Red asphalt,1413
+6,query_pool,10,Beige asphalt,57
+6,query_pool,11,Green painted asphalt,507
+6,query_pool,12,White road marking,663
+6,query_pool,13,Cement,2423
+6,query_pool,14,Brown paving stone,1879
+6,query_pool,15,Clear paving stone,1736
+6,query_pool,16,Clear plastic cover,1004
+6,query_pool,17,Synthetic track,2933
+6,query_pool,18,Synthetic grass,6706
+6,query_pool,19,Healthy grass,3301
+6,query_pool,20,Stressed grass,4808
+6,query_pool,21,Tree,7255
+6,query_pool,22,Bare soil,13868
+6,query_pool,23,Gravels,3510
+6,query_pool,24,Rocks,3018
+6,query_pool,25,Green porous concrete,801
+6,query_pool,26,Red porous concrete,675
+6,query_pool,27,Seaweed,969
+6,query_pool,28,Water - swimming pool,351
+6,query_pool,29,Water,3978
+6,query_pool,30,Sorgho,4940
+6,query_pool,31,Wheat,41056
+6,query_pool,32,Field bean,6826
+6,validation,1,Orange tile,1556
+6,validation,2,Dark tile,104
+6,validation,3,Slate,263
+6,validation,4,Clear fiber cement,1679
+6,validation,5,Dark fiber cement,1138
+6,validation,6,Sheet metal - dark painted sheet metal,1042
+6,validation,7,Clear painted sheet metal,1408
+6,validation,8,Dark asphalt,1137
+6,validation,9,Red asphalt,286
+6,validation,10,Beige asphalt,83
+6,validation,11,Green painted asphalt,150
+6,validation,12,White road marking,159
+6,validation,13,Cement,1651
+6,validation,14,Brown paving stone,1017
+6,validation,15,Clear paving stone,738
+6,validation,16,Clear plastic cover,455
+6,validation,17,Synthetic track,1137
+6,validation,18,Synthetic grass,6387
+6,validation,19,Healthy grass,2615
+6,validation,20,Stressed grass,1171
+6,validation,21,Tree,1799
+6,validation,22,Bare soil,2986
+6,validation,23,Gravels,738
+6,validation,24,Rocks,950
+6,validation,25,Green porous concrete,291
+6,validation,26,Red porous concrete,733
+6,validation,27,Seaweed,197
+6,validation,28,Water - swimming pool,446
+6,validation,29,Water,3354
+6,validation,30,Sorgho,3685
+6,validation,31,Wheat,9075
+6,validation,32,Field bean,11767
+6,test,1,Orange tile,6255
+6,test,2,Dark tile,250
+6,test,3,Slate,1698
+6,test,4,Clear fiber cement,2464
+6,test,5,Dark fiber cement,3746
+6,test,6,Sheet metal - dark painted sheet metal,3802
+6,test,7,Clear painted sheet metal,4883
+6,test,8,Dark asphalt,4506
+6,test,9,Red asphalt,1133
+6,test,10,Beige asphalt,258
+6,test,11,Green painted asphalt,604
+6,test,12,White road marking,601
+6,test,13,Cement,2831
+6,test,14,Brown paving stone,2455
+6,test,15,Clear paving stone,2216
+6,test,16,Clear plastic cover,1213
+6,test,17,Synthetic track,4529
+6,test,18,Synthetic grass,9103
+6,test,19,Healthy grass,6351
+6,test,20,Stressed grass,5708
+6,test,21,Tree,7977
+6,test,22,Bare soil,11244
+6,test,23,Gravels,3034
+6,test,24,Rocks,3307
+6,test,25,Green porous concrete,782
+6,test,26,Red porous concrete,323
+6,test,27,Seaweed,800
+6,test,28,Water - swimming pool,3653
+6,test,29,Water,5244
+6,test,30,Sorgho,9200
+6,test,31,Wheat,39734
+6,test,32,Field bean,26636
+7,query_pool,1,Orange tile,10033
+7,query_pool,2,Dark tile,250
+7,query_pool,3,Slate,446
+7,query_pool,4,Clear fiber cement,1827
+7,query_pool,5,Dark fiber cement,5384
+7,query_pool,6,Sheet metal - dark painted sheet metal,6481
+7,query_pool,7,Clear painted sheet metal,6992
+7,query_pool,8,Dark asphalt,6161
+7,query_pool,9,Red asphalt,1888
+7,query_pool,10,Beige asphalt,57
+7,query_pool,11,Green painted asphalt,839
+7,query_pool,12,White road marking,752
+7,query_pool,13,Cement,3955
+7,query_pool,14,Brown paving stone,1971
+7,query_pool,15,Clear paving stone,2396
+7,query_pool,16,Clear plastic cover,1501
+7,query_pool,17,Synthetic track,5501
+7,query_pool,18,Synthetic grass,9830
+7,query_pool,19,Healthy grass,8128
+7,query_pool,20,Stressed grass,7008
+7,query_pool,21,Tree,10584
+7,query_pool,22,Bare soil,19517
+7,query_pool,23,Gravels,4564
+7,query_pool,24,Rocks,3239
+7,query_pool,25,Green porous concrete,1121
+7,query_pool,26,Red porous concrete,345
+7,query_pool,27,Seaweed,1118
+7,query_pool,28,Water - swimming pool,561
+7,query_pool,29,Water,5168
+7,query_pool,30,Sorgho,3685
+7,query_pool,31,Wheat,58466
+7,query_pool,32,Field bean,14686
+7,validation,1,Orange tile,880
+7,validation,2,Dark tile,56
+7,validation,3,Slate,263
+7,validation,4,Clear fiber cement,2407
+7,validation,5,Dark fiber cement,1043
+7,validation,6,Sheet metal - dark painted sheet metal,595
+7,validation,7,Clear painted sheet metal,934
+7,validation,8,Dark asphalt,909
+7,validation,9,Red asphalt,143
+7,validation,10,Beige asphalt,232
+7,validation,11,Green painted asphalt,84
+7,validation,12,White road marking,210
+7,validation,13,Cement,388
+7,validation,14,Brown paving stone,1382
+7,validation,15,Clear paving stone,311
+7,validation,16,Clear plastic cover,455
+7,validation,17,Synthetic track,297
+7,validation,18,Synthetic grass,6706
+7,validation,19,Healthy grass,775
+7,validation,20,Stressed grass,610
+7,validation,21,Tree,1438
+7,validation,22,Bare soil,1454
+7,validation,23,Gravels,367
+7,validation,24,Rocks,746
+7,validation,25,Green porous concrete,0
+7,validation,26,Red porous concrete,680
+7,validation,27,Seaweed,312
+7,validation,28,Water - swimming pool,222
+7,validation,29,Water,3844
+7,validation,30,Sorgho,4940
+7,validation,31,Wheat,8350
+7,validation,32,Field bean,3907
+7,test,1,Orange tile,4503
+7,test,2,Dark tile,230
+7,test,3,Slate,1698
+7,test,4,Clear fiber cement,1679
+7,test,5,Dark fiber cement,2606
+7,test,6,Sheet metal - dark painted sheet metal,2397
+7,test,7,Clear painted sheet metal,2802
+7,test,8,Dark asphalt,4173
+7,test,9,Red asphalt,801
+7,test,10,Beige asphalt,109
+7,test,11,Green painted asphalt,338
+7,test,12,White road marking,461
+7,test,13,Cement,2562
+7,test,14,Brown paving stone,1998
+7,test,15,Clear paving stone,1983
+7,test,16,Clear plastic cover,716
+7,test,17,Synthetic track,2801
+7,test,18,Synthetic grass,5660
+7,test,19,Healthy grass,3364
+7,test,20,Stressed grass,4069
+7,test,21,Tree,5009
+7,test,22,Bare soil,7127
+7,test,23,Gravels,2351
+7,test,24,Rocks,3290
+7,test,25,Green porous concrete,753
+7,test,26,Red porous concrete,706
+7,test,27,Seaweed,536
+7,test,28,Water - swimming pool,3667
+7,test,29,Water,3564
+7,test,30,Sorgho,9200
+7,test,31,Wheat,23049
+7,test,32,Field bean,26636
+8,query_pool,1,Orange tile,10413
+8,query_pool,2,Dark tile,202
+8,query_pool,3,Slate,446
+8,query_pool,4,Clear fiber cement,1736
+8,query_pool,5,Dark fiber cement,4179
+8,query_pool,6,Sheet metal - dark painted sheet metal,6258
+8,query_pool,7,Clear painted sheet metal,6637
+8,query_pool,8,Dark asphalt,4964
+8,query_pool,9,Red asphalt,1831
+8,query_pool,10,Beige asphalt,122
+8,query_pool,11,Green painted asphalt,578
+8,query_pool,12,White road marking,801
+8,query_pool,13,Cement,2562
+8,query_pool,14,Brown paving stone,2653
+8,query_pool,15,Clear paving stone,2575
+8,query_pool,16,Clear plastic cover,1557
+8,query_pool,17,Synthetic track,4070
+8,query_pool,18,Synthetic grass,13882
+8,query_pool,19,Healthy grass,7705
+8,query_pool,20,Stressed grass,7931
+8,query_pool,21,Tree,8857
+8,query_pool,22,Bare soil,14459
+8,query_pool,23,Gravels,4824
+8,query_pool,24,Rocks,2679
+8,query_pool,25,Green porous concrete,1073
+8,query_pool,26,Red porous concrete,1063
+8,query_pool,27,Seaweed,1067
+8,query_pool,28,Water - swimming pool,460
+8,query_pool,29,Water,5355
+8,query_pool,30,Sorgho,4940
+8,query_pool,31,Wheat,52872
+8,query_pool,32,Field bean,29555
+8,validation,1,Orange tile,1109
+8,validation,2,Dark tile,104
+8,validation,3,Slate,263
+8,validation,4,Clear fiber cement,2407
+8,validation,5,Dark fiber cement,1410
+8,validation,6,Sheet metal - dark painted sheet metal,615
+8,validation,7,Clear painted sheet metal,934
+8,validation,8,Dark asphalt,1084
+8,validation,9,Red asphalt,288
+8,validation,10,Beige asphalt,44
+8,validation,11,Green painted asphalt,218
+8,validation,12,White road marking,99
+8,validation,13,Cement,498
+8,validation,14,Brown paving stone,609
+8,validation,15,Clear paving stone,469
+8,validation,16,Clear plastic cover,372
+8,validation,17,Synthetic track,931
+8,validation,18,Synthetic grass,1927
+8,validation,19,Healthy grass,1386
+8,validation,20,Stressed grass,793
+8,validation,21,Tree,1267
+8,validation,22,Bare soil,1837
+8,validation,23,Gravels,519
+8,validation,24,Rocks,2671
+8,validation,25,Green porous concrete,801
+8,validation,26,Red porous concrete,345
+8,validation,27,Seaweed,390
+8,validation,28,Water - swimming pool,289
+8,validation,29,Water,3844
+8,validation,30,Sorgho,3685
+8,validation,31,Wheat,10466
+8,validation,32,Field bean,3907
+8,test,1,Orange tile,3894
+8,test,2,Dark tile,230
+8,test,3,Slate,1698
+8,test,4,Clear fiber cement,1770
+8,test,5,Dark fiber cement,3444
+8,test,6,Sheet metal - dark painted sheet metal,2600
+8,test,7,Clear painted sheet metal,3157
+8,test,8,Dark asphalt,5195
+8,test,9,Red asphalt,713
+8,test,10,Beige asphalt,232
+8,test,11,Green painted asphalt,465
+8,test,12,White road marking,523
+8,test,13,Cement,3845
+8,test,14,Brown paving stone,2089
+8,test,15,Clear paving stone,1646
+8,test,16,Clear plastic cover,743
+8,test,17,Synthetic track,3598
+8,test,18,Synthetic grass,6387
+8,test,19,Healthy grass,3176
+8,test,20,Stressed grass,2963
+8,test,21,Tree,6907
+8,test,22,Bare soil,11802
+8,test,23,Gravels,1939
+8,test,24,Rocks,1925
+8,test,25,Green porous concrete,0
+8,test,26,Red porous concrete,323
+8,test,27,Seaweed,509
+8,test,28,Water - swimming pool,3701
+8,test,29,Water,3377
+8,test,30,Sorgho,9200
+8,test,31,Wheat,26527
+8,test,32,Field bean,11767
