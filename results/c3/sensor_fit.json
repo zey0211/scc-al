@@ -1,0 +1,25 @@
+{
+  "ckpt": "moco",
+  "split": 2,
+  "n_train": 10,
+  "n_test": 100,
+  "enmap_bands_covered": 182,
+  "enmap_bands_missing": [
+    "418-429 nm (3 bands)",
+    "942-969 nm (7 bands)",
+    "1117-1140 nm (3 bands)",
+    "1939-1949 nm (2 bands)",
+    "2415-2446 nm (5 bands)"
+  ],
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "embedding_dim": 384,
+  "finite": true,
+  "mean_cosine_random_pairs": 0.3204825222492218,
+  "ms_per_1000_pixels": 1.4,
+  "macro_f1_preview": {
+    "raw spectra (310 bands)": 0.6968524067865445,
+    "SpectralEarth ViT-S (moco)": 0.6493943800854804,
+    "same ViT-S, random weights": 0.5854637319776261
+  }
+}

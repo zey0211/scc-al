@@ -7,3 +7,5 @@ h5py
 numpy<2              # Intel Macs only get torch 2.2, which needs NumPy 1.x
 pandas
 matplotlib
+timm==0.9.16           # SpectralEarth ViT; this version works with torch 2.2
+scikit-learn

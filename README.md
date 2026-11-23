@@ -14,7 +14,8 @@ scc-al/
 ├── scripts/                 one script per step or check, named by checkpoint
 │   ├── c0_check.py
 │   ├── c1_download_toulouse_pixels.py
-│   └── c1_toulouse_inspect.py
+│   ├── c1_toulouse_inspect.py
+│   └── c3_sensor_fit.py
 ├── slurm/                   TRUBA job scripts
 │   └── c0_truba.slurm
 └── results/                 small summary outputs worth keeping (CSV, PNG)
@@ -43,6 +44,7 @@ source .venv/bin/activate
 uv pip install -r requirements-mac.txt
 python scripts/c1_download_toulouse_pixels.py --root data/toulouse
 python scripts/c1_toulouse_inspect.py --root data/toulouse --out results/c1
+python scripts/c3_sensor_fit.py --root data/toulouse          # downloads ~90 MB of weights once
 ```
 
 ## Running a job on TRUBA
