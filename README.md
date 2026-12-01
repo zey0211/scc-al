@@ -75,8 +75,8 @@ server). Recipe = `requirements-container.txt` + PyTorch 2.2.2 (CUDA 12.1).
    mkdir -p scc-sandbox/repo
    apptainer exec --writable --fakeroot --no-home --bind /arf/scratch/$USER/scc-al:/repo scc-sandbox bash -c '
      conda create -y -p /opt/scc -c conda-forge --override-channels python=3.10 &&
-     /opt/scc/bin/pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121 &&
-     /opt/scc/bin/pip install -r /repo/requirements-container.txt'
+     /opt/scc/bin/pip install --no-cache-dir torch==2.2.2 torchvision==0.17.2 triton==2.2.0 --index-url https://download.pytorch.org/whl/cu121 --extra-index-url https://pypi.org/simple &&
+     /opt/scc/bin/pip install --no-cache-dir -r /repo/requirements-container.txt'
    apptainer exec --no-home scc-sandbox /opt/scc/bin/python -c "import torch, TlseHypDataSet, rasterio, geopandas, timm, sklearn; print('OK torch', torch.__version__)"
    mkdir -p $HOME/containers && apptainer build $HOME/containers/scc-al.sif scc-sandbox
    ls -lh $HOME/containers

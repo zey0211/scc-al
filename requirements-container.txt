@@ -1,6 +1,10 @@
 # Packages for the scc-al Apptainer container on TRUBA (Python 3.10, built from TRUBA's
 # miniconda3 base container). Same versions as requirements-mac.txt where possible.
-# PyTorch itself is installed first, separately, with CUDA 12.1 (see README, "Container").
+# PyTorch is installed first from the CUDA 12.1 index (see README, "Container"). The pins below
+# stop pip from upgrading it: TRUBA's driver supports CUDA <= 12.7, newer torch wheels need CUDA 13.
+torch==2.2.2
+torchvision==0.17.2
+triton==2.2.0
 numpy<2
 TlseHypDataSet==0.0.6
 setuptools<81
