@@ -1,0 +1,14 @@
+# Packages for the scc-al Apptainer container on TRUBA (Python 3.10, built from TRUBA's
+# miniconda3 base container). Same versions as requirements-mac.txt where possible.
+# PyTorch itself is installed first, separately, with CUDA 12.1 (see README, "Container").
+numpy<2
+TlseHypDataSet==0.0.6
+setuptools<81
+importlib_resources
+h5py
+pandas
+matplotlib
+timm==0.9.16
+scikit-learn
+rasterio
+geopandas

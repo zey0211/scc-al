@@ -10,14 +10,17 @@ scc-al/
 ├── README.md
 ├── .gitignore
 ├── requirements-mac.txt     your computer: Python 3.10 environment for development
-├── requirements.txt         extra packages for the TRUBA Apptainer container (C1)
+├── requirements-container.txt  packages inside the TRUBA Apptainer container
 ├── scripts/                 one script per step or check, named by checkpoint
 │   ├── c0_check.py
 │   ├── c1_download_toulouse_pixels.py
+│   ├── c1_download_toulouse_truba.sh
+│   ├── c1_label_overlay.py
 │   ├── c1_toulouse_inspect.py
 │   └── c3_sensor_fit.py
 ├── slurm/                   TRUBA job scripts
-│   └── c0_truba.slurm
+│   ├── c0_truba.slurm
+│   └── c1_label_overlay.slurm
 └── results/                 small summary outputs worth keeping (CSV, PNG)
     └── c1/
 ```
@@ -46,6 +49,42 @@ python scripts/c1_download_toulouse_pixels.py --root data/toulouse
 python scripts/c1_toulouse_inspect.py --root data/toulouse --out results/c1
 python scripts/c3_sensor_fit.py --root data/toulouse          # downloads ~90 MB of weights once
 ```
+
+## Container on TRUBA (build once)
+
+TRUBA's own Python module lacks the Toulouse library, rasterio and geopandas, and
+pip/conda must not install into /arf. So everything runs inside one Apptainer
+container, `$HOME/containers/scc-al.sif`, built the way TRUBA documents it: from
+their miniconda3 base, inside an interactive debug session (never on a login
+server). Recipe = `requirements-container.txt` + PyTorch 2.2.2 (CUDA 12.1).
+
+1. On TRUBA (.11): `mkdir -p /arf/scratch/$USER/scc-al`
+2. On your computer, from the repository folder:
+   `scp -r scripts slurm requirements-container.txt KULLANICI_ADI@172.16.6.14:/arf/scratch/KULLANICI_ADI/scc-al/`
+3. On TRUBA, open a debug session (from scratch):
+   ```bash
+   cd /arf/scratch/$USER
+   srun -p debug -C barbun -N 1 -n 1 -c 20 -A $USER -J build --time=01:30:00 --pty /usr/bin/bash -i
+   ```
+4. Inside the session (prompt shows a compute node, not arf-ui):
+   ```bash
+   B=/tmp/$USER/build; mkdir -p $B/cache $B/tmp && cd $B
+   export APPTAINER_CACHEDIR=$B/cache APPTAINER_TMPDIR=$B/tmp
+   cp /arf/sw/containers/miniconda3/miniconda3-container.sif .
+   apptainer build --sandbox scc-sandbox miniconda3-container.sif
+   mkdir -p scc-sandbox/repo
+   apptainer exec --writable --fakeroot --no-home --bind /arf/scratch/$USER/scc-al:/repo scc-sandbox bash -c '
+     conda create -y -p /opt/scc -c conda-forge --override-channels python=3.10 &&
+     /opt/scc/bin/pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121 &&
+     /opt/scc/bin/pip install -r /repo/requirements-container.txt'
+   apptainer exec --no-home scc-sandbox /opt/scc/bin/python -c "import torch, TlseHypDataSet, rasterio, geopandas, timm, sklearn; print('OK torch', torch.__version__)"
+   mkdir -p $HOME/containers && apptainer build $HOME/containers/scc-al.sif scc-sandbox
+   ls -lh $HOME/containers
+   cd /tmp && rm -rf $B
+   exit
+   ```
+Use in jobs: `apptainer exec --nv --bind /arf/scratch/$USER $HOME/containers/scc-al.sif /opt/scc/bin/python script.py`
+(`--nv` only in GPU jobs).
 
 ## Running a job on TRUBA
 
