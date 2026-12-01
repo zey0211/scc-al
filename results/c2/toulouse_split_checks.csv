@@ -1,0 +1,6 @@
+split,pool,val,val_full,test,overlap,all_classes,min_dist_test_pool_m,min_dist_val_pool_m,min_dist_test_val_m,check
+2,190969,320,39991,149272,0,True,15.0,8.9,13.6,OK
+3,161558,320,52779,165895,0,True,15.0,7.2,27.3,OK
+4,175676,320,58808,145748,0,True,17.5,8.2,12.5,OK
+5,155756,320,56761,167715,0,True,15.0,7.2,17.9,OK
+6,143495,320,60197,176540,0,True,8.9,12.5,7.2,OK
