@@ -1,0 +1,28 @@
+{
+  "backbone": "rn50",
+  "ckpt": "dino",
+  "patch": 16,
+  "split": 2,
+  "n_train": 10,
+  "n_test": 100,
+  "enmap_bands_covered": 182,
+  "enmap_bands_missing": [
+    "418-429 nm (3 bands)",
+    "942-969 nm (7 bands)",
+    "1117-1140 nm (3 bands)",
+    "1939-1949 nm (2 bands)",
+    "2415-2446 nm (5 bands)"
+  ],
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "embedding_dim": 2048,
+  "finite": true,
+  "mean_cosine_random_pairs": 0.30968600511550903,
+  "spread": 1.4965220076615573,
+  "ms_per_1000_pixels": 5.5,
+  "macro_f1_preview": {
+    "raw spectra (310 bands)": 0.6811465375529224,
+    "SpectralEarth ResNet-50 (dino)": 0.5850413759149371,
+    "same ResNet-50, random weights": 0.5196737045759966
+  }
+}

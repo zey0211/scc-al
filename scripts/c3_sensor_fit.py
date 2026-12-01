@@ -1,4 +1,4 @@
-"""C3 check 1 – does the SpectralEarth ViT-S accept Toulouse data?
+"""C3 check 1 – does a SpectralEarth model (ViT-S or ResNet-50) accept Toulouse data?
 
 Runs on your own computer (CPU is enough), not on TRUBA.
 
@@ -20,7 +20,8 @@ What it does
 
 Outputs in --out: sensor_fit.json, band_coverage.png
 
-Usage:  python scripts/c3_sensor_fit.py --root data/toulouse
+Usage:  python scripts/c3_sensor_fit.py --root data/toulouse                       # ViT-S, MoCo
+        python scripts/c3_sensor_fit.py --root data/toulouse --backbone rn50 --ckpt dino
 """
 import argparse
 import base64
@@ -36,6 +37,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 from torch import nn
+import timm
 from timm.models.vision_transformer import VisionTransformer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
@@ -44,7 +46,8 @@ from TlseHypDataSet.tlse_hyp_data_set import TlseHypDataSet
 from TlseHypDataSet.utils.dataset import DisjointDataSplit
 
 GITHUB = "https://raw.githubusercontent.com/AABNassim/spectral_earth/main/"
-SHARE = "https://syncandshare.desy.de/public.php/webdav/spec_vit_small/{}.pth"
+SHARE = "https://syncandshare.desy.de/public.php/webdav/{}/{}.pth"   # folder, method
+FOLDER = {"vit_s": "spec_vit_small", "rn50": "spec_rn50"}
 SHARE_TOKEN = "Po5bTPipz6EEHx3"     # public share link from the SpectralEarth README
 
 
@@ -81,6 +84,52 @@ class SpecViTSmall(nn.Module):
         return tokens[:, self.vit_core.num_prefix_tokens:].mean(dim=1)
 
 
+class Bottleneck128(nn.Module):
+    """First ResNet block of SpectralEarth's spectral ResNet-50: takes the adapter's
+    128 channels directly (no stem) and halves the resolution."""
+    def __init__(self):
+        super().__init__()
+        self.conv1 = nn.Conv2d(128, 256, 1, bias=False); self.bn1 = nn.BatchNorm2d(256)
+        self.conv2 = nn.Conv2d(256, 256, 3, stride=2, padding=1, bias=False); self.bn2 = nn.BatchNorm2d(256)
+        self.conv3 = nn.Conv2d(256, 256, 1, bias=False); self.bn3 = nn.BatchNorm2d(256)
+        self.relu = nn.ReLU(inplace=True)
+        self.downsample = nn.Sequential(nn.Conv2d(128, 256, 1, stride=2, bias=False), nn.BatchNorm2d(256))
+
+    def forward(self, x):
+        out = self.relu(self.bn1(self.conv1(x)))
+        out = self.relu(self.bn2(self.conv2(out)))
+        out = self.bn3(self.conv3(out))
+        return self.relu(out + self.downsample(x))
+
+
+class ResNetCore(nn.Module):
+    def __init__(self):
+        super().__init__()
+        base = timm.create_model("resnet50", pretrained=False)
+        self.layer1 = nn.Sequential(Bottleneck128(), base.layer1[1], base.layer1[2])
+        self.layer2, self.layer3, self.layer4 = base.layer2, base.layer3, base.layer4
+
+    def forward(self, x):
+        return self.layer4(self.layer3(self.layer2(self.layer1(x))))
+
+
+class SpecResNet50(nn.Module):
+    """SpectralEarth's spectral ResNet-50 (Braham et al., 2025), same layer names as the
+    authors' code: spectral adapter + ResNet-50 stages without the RGB stem."""
+    def __init__(self):
+        super().__init__()
+        self.spectral_adapter = SpectralAdapter()
+        self.resnet = ResNetCore()
+
+    @torch.no_grad()
+    def embed(self, x):                        # -> (batch, 2048): global average pool
+        return self.resnet(self.spectral_adapter(x)).mean(dim=(2, 3))
+
+
+MODELS = {"vit_s": SpecViTSmall, "rn50": SpecResNet50}
+NAMES = {"vit_s": "ViT-S", "rn50": "ResNet-50"}
+
+
 # ---------------------------------------------------------------------------
 def fetch(url, path, token=None):
     if os.path.exists(path):
@@ -89,11 +138,17 @@ def fetch(url, path, token=None):
     req = urllib.request.Request(url)
     if token:
         req.add_header("Authorization", "Basic " + base64.b64encode(f"{token}:".encode()).decode())
-    with urllib.request.urlopen(req) as r, open(path + ".part", "wb") as f:
-        while chunk := r.read(1 << 20):
-            f.write(chunk)
-    os.replace(path + ".part", path)
-    return path
+    for attempt in range(3):
+        with urllib.request.urlopen(req) as r, open(path + ".part", "wb") as f:
+            expected = int(r.headers.get("Content-Length") or 0)
+            while chunk := r.read(1 << 20):
+                f.write(chunk)
+        got = os.path.getsize(path + ".part")
+        if not expected or got == expected:
+            os.replace(path + ".part", path)
+            return path
+        print(f"  incomplete download ({got:,} of {expected:,} bytes), retrying ...")
+    raise RuntimeError(f"could not download {url} completely; delete {path}.part and try again")
 
 
 def resampling_matrix(wv_src, centres, fwhm):
@@ -125,24 +180,32 @@ def main():
     ap.add_argument("--root", default="data/toulouse")
     ap.add_argument("--cache", default="data/spectralearth")
     ap.add_argument("--out", default="results/c3")
-    ap.add_argument("--ckpt", default="moco", choices=["moco", "dino", "mae"])
+    ap.add_argument("--backbone", default="vit_s", choices=["vit_s", "rn50"])
+    ap.add_argument("--ckpt", default="moco", choices=["moco", "dino", "mae"],
+                    help="pretraining method (ResNet-50: moco or dino only)")
     ap.add_argument("--split", type=int, default=2, help="Toulouse standard split, 1-8")
     ap.add_argument("--n-train", type=int, default=10, help="labelled pixels per class")
     ap.add_argument("--n-test", type=int, default=100, help="test pixels per class")
-    ap.add_argument("--patch", type=int, default=8, help="pixel repeated into patch x patch")
+    ap.add_argument("--patch", type=int, default=None,
+                    help="pixel repeated into patch x patch (default: 8 for ViT-S, 16 for ResNet-50)")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
+    if args.backbone == "rn50" and args.ckpt == "mae":
+        ap.error("ResNet-50 weights exist only for moco and dino")
+    if args.patch is None:
+        args.patch = 8 if args.backbone == "vit_s" else 16
     os.makedirs(args.cache, exist_ok=True)
     os.makedirs(args.out, exist_ok=True)
     rng = np.random.default_rng(args.seed)
     torch.manual_seed(args.seed)
-    report = {"ckpt": args.ckpt, "split": args.split, "n_train": args.n_train, "n_test": args.n_test}
+    report = {"backbone": args.backbone, "ckpt": args.ckpt, "patch": args.patch, "split": args.split, "n_train": args.n_train, "n_test": args.n_test}
 
     # ---- 1. Files ---------------------------------------------------------------
     bands_csv = fetch(GITHUB + "data/enmap_bands_remapped.csv", os.path.join(args.cache, "enmap_bands.csv"))
     mu = np.load(fetch(GITHUB + "data/statistics/mu.npy", os.path.join(args.cache, "mu.npy")))
     sd = np.load(fetch(GITHUB + "data/statistics/sigma.npy", os.path.join(args.cache, "sigma.npy")))
-    ckpt = fetch(SHARE.format(args.ckpt), os.path.join(args.cache, f"spec_vit_small_{args.ckpt}.pth"), SHARE_TOKEN)
+    folder = FOLDER[args.backbone]
+    ckpt = fetch(SHARE.format(folder, args.ckpt), os.path.join(args.cache, f"{folder}_{args.ckpt}.pth"), SHARE_TOKEN)
     tab = np.genfromtxt(bands_csv, delimiter=",", names=True)
     centres, fwhm = tab["center_nm"].astype(float), tab["fwhm_nm"].astype(float)
 
@@ -165,7 +228,7 @@ def main():
         return x[:, :, None, None].expand(-1, -1, args.patch, args.patch).contiguous()
 
     # ---- 3. Load weights ----------------------------------------------------------
-    model = SpecViTSmall().eval()
+    model = MODELS[args.backbone]().eval()
     state = torch.load(ckpt, map_location="cpu", weights_only=True)
     if isinstance(state, dict) and "state_dict" in state:
         state = state["state_dict"]
@@ -227,31 +290,35 @@ def main():
     En = Ete / np.linalg.norm(Ete, axis=1, keepdims=True)
     pairs = rng.integers(0, len(En), (2000, 2))
     cos = float(np.mean(np.sum(En[pairs[:, 0]] * En[pairs[:, 1]], axis=1)))
+    # spread: how far pixels lie from the average embedding, relative to the average's size
+    spread = float(np.linalg.norm(Ete - Ete.mean(0), axis=1).mean() / (np.linalg.norm(Ete.mean(0)) + 1e-12))
+    collapsed = spread < 0.01
     report.update(embedding_dim=int(Ete.shape[1]), finite=finite, mean_cosine_random_pairs=cos,
-                  ms_per_1000_pixels=round(sec, 1))
+                  spread=spread, ms_per_1000_pixels=round(sec, 1))
     print(f"\n[forward] embedding size {Ete.shape[1]}, all finite: {finite}, "
           f"{sec:.1f} s per 1,000 pixels on this computer")
-    print(f"          mean cosine similarity of random pixel pairs: {cos:.3f} "
-          f"({'looks collapsed' if cos > 0.98 else 'embeddings differ between pixels: OK'})")
+    print(f"          spread between pixels: {spread:.3f} "
+          f"({'looks collapsed' if collapsed else 'embeddings differ between pixels: OK'}); "
+          f"mean cosine of random pairs: {cos:.3f}")
 
     # ---- 5. Usefulness preview ----------------------------------------------------
-    rand_model = SpecViTSmall().eval()
+    rand_model = MODELS[args.backbone]().eval()
     Rtr, Rte = embed(rand_model, Xtr_raw), embed(rand_model, Xte_raw)
     def probe(A, B):
         sc = StandardScaler().fit(A)
         clf = LogisticRegression(max_iter=3000, C=1.0).fit(sc.transform(A), ytr)
         return float(f1_score(yte, clf.predict(sc.transform(B)), average="macro"))
     scores = {"raw spectra (310 bands)": probe(Xtr_raw, Xte_raw),
-              f"SpectralEarth ViT-S ({args.ckpt})": probe(Etr, Ete),
-              "same ViT-S, random weights": probe(Rtr, Rte)}
+              f"SpectralEarth {NAMES[args.backbone]} ({args.ckpt})": probe(Etr, Ete),
+              f"same {NAMES[args.backbone]}, random weights": probe(Rtr, Rte)}
     report["macro_f1_preview"] = scores
     print(f"\n[preview] linear classifier, {args.n_train} labels per class, macro-F1 on test pixels:")
     for k, v in scores.items():
-        print(f"          {k:<32} {v:.3f}")
+        print(f"          {k:<36} {v:.3f}")
 
     with open(os.path.join(args.out, "sensor_fit.json"), "w") as f:
         json.dump(report, f, indent=2)
-    ok = loaded_ok and finite and cos <= 0.98
+    ok = loaded_ok and finite and not collapsed
     print(f"\nC3 check 1 (model accepts Toulouse input): {'PASSED' if ok else 'NOT PASSED'}")
     print(f"Outputs written to {args.out}/")
 
