@@ -1,0 +1,31 @@
+{
+ "split": 2,
+ "init": "pretrained",
+ "ckpt": "dino",
+ "lr": 0.0001,
+ "epochs": 1,
+ "batch": 512,
+ "patch": 8,
+ "n_pool": 2000,
+ "n_val": 2000,
+ "n_test": 2000,
+ "best": {
+  "epoch": 1,
+  "val_f1": 0.010802621398413374,
+  "test_f1": 0.02278376735485746,
+  "test_oa": 0.0255
+ },
+ "sec_per_epoch": 11.7,
+ "gpu_peak_gb": null,
+ "log": [
+  {
+   "epoch": 1,
+   "loss": 3.443221393585205,
+   "val_f1": 0.010802621398413374,
+   "val_oa": 0.016,
+   "sec": 11.7,
+   "test_f1": 0.02278376735485746,
+   "test_oa": 0.0255
+  }
+ ]
+}
