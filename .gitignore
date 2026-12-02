@@ -17,3 +17,4 @@ __pycache__/
 .ipynb_checkpoints/
 # keep split files (C2) in git
 !splits/
+results/*_trial/
