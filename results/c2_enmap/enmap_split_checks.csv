@@ -1,0 +1,4 @@
+split,pool_patches,val_patches,test_patches,pool_strips,val_strips,test_strips,scene_in_two_sets,check
+1,8997,1437,4566,388,75,228,0,OK
+2,8997,1498,4505,390,73,228,0,OK
+3,8867,1622,4511,406,75,210,0,OK

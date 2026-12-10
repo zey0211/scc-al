@@ -1,0 +1,164 @@
+{
+ "folders": {
+  "enmap": 15000,
+  "nlcd": 15000
+ },
+ "image_dir": "enmap",
+ "label_dirs": [
+  "nlcd"
+ ],
+ "pairs_nlcd": {
+  "both": 15000,
+  "image_only": 0,
+  "label_only": 0
+ },
+ "image_examples": [
+  {
+   "file": "../data/enmap_nlcd/enmap_nlcd/enmap/0000733/00054.tif",
+   "bands": 202,
+   "height": 128,
+   "width": 128,
+   "dtype": "int16",
+   "crs": "None",
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "nodata": -32768.0,
+   "min": -550.0,
+   "max": 8901.0,
+   "mean": 1671.8431242385714
+  },
+  {
+   "file": "../data/enmap_nlcd/enmap_nlcd/enmap/0000735/00783.tif",
+   "bands": 202,
+   "height": 128,
+   "width": 128,
+   "dtype": "int16",
+   "crs": "None",
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "nodata": -32768.0,
+   "min": -581.0,
+   "max": 5889.0,
+   "mean": 1129.850632771407
+  },
+  {
+   "file": "../data/enmap_nlcd/enmap_nlcd/enmap/0000742/00783.tif",
+   "bands": 202,
+   "height": 128,
+   "width": 128,
+   "dtype": "int16",
+   "crs": "None",
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "nodata": -32768.0,
+   "min": -492.0,
+   "max": 5555.0,
+   "mean": 1110.516516959313
+  }
+ ],
+ "label_examples_nlcd": [
+  {
+   "file": "../data/enmap_nlcd/enmap_nlcd/nlcd/0000733/00054.tif",
+   "bands": 1,
+   "height": 128,
+   "width": 128,
+   "dtype": "int16",
+   "crs": "None",
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "nodata": 0.0,
+   "min": 11.0,
+   "max": 95.0,
+   "mean": 79.81689453125
+  },
+  {
+   "file": "../data/enmap_nlcd/enmap_nlcd/nlcd/0000735/00783.tif",
+   "bands": 1,
+   "height": 128,
+   "width": 128,
+   "dtype": "int16",
+   "crs": "None",
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "nodata": 0.0,
+   "min": 11.0,
+   "max": 95.0,
+   "mean": 84.447021484375
+  },
+  {
+   "file": "../data/enmap_nlcd/enmap_nlcd/nlcd/0000742/00783.tif",
+   "bands": 1,
+   "height": 128,
+   "width": 128,
+   "dtype": "int16",
+   "crs": "None",
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "nodata": 0.0,
+   "min": 11.0,
+   "max": 95.0,
+   "mean": 87.93475341796875
+  }
+ ],
+ "label_values_nlcd": {
+  "11": 15377062,
+  "12": 161307,
+  "21": 15492873,
+  "22": 14819142,
+  "23": 11579416,
+  "24": 4947083,
+  "31": 12318913,
+  "41": 21136391,
+  "42": 21349770,
+  "43": 15136943,
+  "52": 20933526,
+  "71": 20739476,
+  "81": 20646865,
+  "82": 21150020,
+  "90": 20498476,
+  "95": 9472737
+ },
+ "scenes": {
+  "n": 15000,
+  "patches_min": 1,
+  "patches_median": 1.0,
+  "patches_max": 1,
+  "scenes_with_1_patch": 15000
+ }
+}
