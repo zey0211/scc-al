@@ -1,0 +1,17 @@
+method,init,split,seed,round,n_labels,macro_f1,oa,val_f1,train_s,eval_s,query_s
+probcover,pretrained,4,2,0,32,0.3633,0.4658,0.3869,14.8,5.1,0.84
+probcover,pretrained,4,2,1,64,0.4667,0.6497,0.453,13.8,5.0,0.4
+probcover,pretrained,4,2,2,96,0.4508,0.6527,0.461,14.4,5.0,0.4
+probcover,pretrained,4,2,3,128,0.467,0.6012,0.4564,14.9,5.0,0.4
+probcover,pretrained,4,2,4,160,0.468,0.6502,0.4732,15.5,5.0,0.4
+probcover,pretrained,4,2,5,192,0.4961,0.5859,0.4514,16.5,5.0,0.4
+probcover,pretrained,4,2,6,224,0.5302,0.6057,0.4983,17.0,5.0,0.4
+probcover,pretrained,4,2,7,256,0.5302,0.6029,0.4893,17.7,5.0,0.4
+probcover,pretrained,4,2,8,288,0.5101,0.5926,0.498,17.6,5.0,0.4
+probcover,pretrained,4,2,9,320,0.5383,0.6046,0.4715,17.6,5.0,0.4
+probcover,pretrained,4,2,10,352,0.5061,0.6021,0.4487,18.1,5.0,0.39
+probcover,pretrained,4,2,11,384,0.5233,0.5756,0.4392,17.7,5.0,0.4
+probcover,pretrained,4,2,12,416,0.5123,0.6059,0.4642,17.7,4.9,0.39
+probcover,pretrained,4,2,13,448,0.5113,0.6224,0.4835,17.3,4.9,0.39
+probcover,pretrained,4,2,14,480,0.5112,0.5916,0.4364,17.2,4.9,0.39
+probcover,pretrained,4,2,15,512,0.5037,0.5932,0.4937,17.3,4.9,0.0

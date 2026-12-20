@@ -1,0 +1,17 @@
+method,init,split,seed,round,n_labels,macro_f1,oa,val_f1,train_s,eval_s,query_s
+entropy,pretrained,4,1,0,32,0.4215,0.5423,0.4206,20.6,5.3,0.77
+entropy,pretrained,4,1,1,64,0.393,0.4905,0.3977,14.0,5.0,0.71
+entropy,pretrained,4,1,2,96,0.402,0.5711,0.4365,14.2,5.0,0.71
+entropy,pretrained,4,1,3,128,0.4134,0.58,0.3832,15.2,5.0,0.7
+entropy,pretrained,4,1,4,160,0.4048,0.5599,0.4545,15.6,5.0,0.71
+entropy,pretrained,4,1,5,192,0.4227,0.5963,0.4363,16.5,5.0,0.7
+entropy,pretrained,4,1,6,224,0.4286,0.521,0.4309,17.1,5.0,0.7
+entropy,pretrained,4,1,7,256,0.4466,0.5562,0.5175,17.7,5.0,0.71
+entropy,pretrained,4,1,8,288,0.4792,0.5809,0.503,17.6,5.0,0.7
+entropy,pretrained,4,1,9,320,0.5293,0.6165,0.5185,17.6,5.0,0.71
+entropy,pretrained,4,1,10,352,0.4901,0.6074,0.5595,17.7,5.0,0.7
+entropy,pretrained,4,1,11,384,0.5003,0.6666,0.5534,17.7,5.0,0.7
+entropy,pretrained,4,1,12,416,0.5337,0.6988,0.5696,17.7,5.0,0.7
+entropy,pretrained,4,1,13,448,0.5412,0.7235,0.5837,17.6,5.0,0.7
+entropy,pretrained,4,1,14,480,0.5489,0.7185,0.6017,17.7,5.0,0.71
+entropy,pretrained,4,1,15,512,0.5561,0.752,0.5686,17.7,5.0,0.0
