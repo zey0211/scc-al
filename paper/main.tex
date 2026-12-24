@@ -1,0 +1,335 @@
+% IGARSS 2027 full paper (4 pages + references). Draft of 24 Dec 2026.
+% Written for the official IGARSS 2027 LaTeX template (IEEEtran): put this file in the template
+% folder as main.tex, with fig_curves.pdf in Figures/PDF/ (made by scripts/fig_c7_curves.py).
+% All numbers come from results/c5_low and results/c7 (scripts/c5_summary.py) and results/c4.
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% same packages as the IGARSS 2027 template (only those this paper uses)
+\usepackage[hidelinks]{hyperref}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsfonts}
+\interdisplaylinepenalty=2500
+\usepackage{dblfloatfix}
+\usepackage{graphicx}
+\graphicspath{{Figures/PDF/}{Figures/PNG/}}
+\usepackage{booktabs}
+\usepackage{orcidlink}
+
+\begin{document}
+
+\title{\uppercase{Spatially Conditioned Coverage for Active Learning with Hyperspectral Foundation Models}}
+
+\author{\IEEEauthorblockN{Zeynep Balc{\i}\orcidlink{0009-0005-1203-2936}}
+	\IEEEauthorblockA{\textit{Artificial Intelligence and Intelligent Systems}\\
+		\textit{Atlas University}\\
+		Istanbul, T\"urkiye\\
+		262168007@st.atlas.edu.tr}
+	\and
+	\IEEEauthorblockN{Ali G\"une\c{s}\orcidlink{0000-0003-3116-1184}}
+	\IEEEauthorblockA{\textit{Department of Software Engineering}\\
+		\textit{Atlas University}\\
+		Istanbul, T\"urkiye\\
+		ali.gunes@atlas.edu.tr}
+}
+% More authors may be added later: one \and + \IEEEauthorblockN/\IEEEauthorblockA pair each.
+
+\maketitle
+
+\begin{abstract}
+Active learning aims to reach a given accuracy with few labelled pixels, but two questions are open for
+hyperspectral data: whether selection should account for the spatial redundancy of neighbouring pixels, and
+whether hyperspectral foundation models change which strategies work. We propose spatially conditioned
+coverage (SCC), a greedy batch criterion that combines prediction uncertainty, the coverage gain of the
+labelled set in a frozen foundation-model embedding space, and a penalty for pixels that are close on the map
+and spectrally similar to labelled ones. On the Toulouse Hyperspectral Data Set, with spatially disjoint query,
+validation and test regions and budgets of 32 to 512 labels, SCC and BADGE are the two best of five
+strategies and cannot be told apart over the whole learning curve; both exceed random sampling
+by about 0.05 macro-F1. With a SpectralEarth-initialised Vision Transformer, SCC is ahead of BADGE below about
+160 labels and behind it at 512. SCC spreads its queries two to three times farther apart on the map than
+BADGE, yet this does not translate into higher accuracy. Initialising from SpectralEarth lowers macro-F1
+for every strategy on this airborne data set.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Active learning, hyperspectral imaging, foundation models, spatial autocorrelation, land-cover classification
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+Hyperspectral images record hundreds of narrow bands per pixel and allow fine discrimination of land-cover
+materials, but training a classifier requires labelled pixels from field campaigns or expert
+photo-interpretation. Active learning (AL) lets the model choose which pixels to label next, with the aim of
+reaching a target accuracy with as few labels as possible \cite{tuia2011,demir2011}.
+
+Two developments change the setting in which AL for hyperspectral data should be studied. First, foundation
+models pretrained on large unlabelled archives, such as SpectralEarth \cite{braham2025} and HyperSIGMA
+\cite{wang2025}, provide pixel embeddings before any label exists. For natural images, such embeddings change
+which AL strategies work best, especially at small budgets \cite{gupte2024}; this has not been tested for
+hyperspectral data. Second, the evaluation practice of the field has been questioned: when training and test
+pixels come from the same area, spatial autocorrelation inflates accuracy \cite{liang2017,nalepa2019}, and
+recent work calls for benchmarks with spatially disjoint splits \cite{taskin2026}. AL is exposed to this
+problem, because a strategy could look better simply by querying pixels next to the test areas.
+
+General-purpose AL methods also ignore where pixels lie. Coverage-based methods spread the labelled set over
+the data distribution in feature space \cite{sener2018,yehuda2022}, and hybrid methods add uncertainty
+\cite{ash2020}, but none accounts for the fact that neighbouring pixels of one material are near-duplicates:
+labelling two of them costs twice as much as one and teaches the model little more.
+
+This paper makes three contributions. (i) We propose spatially conditioned coverage (SCC), a batch criterion
+that adds an explicit spatial--spectral redundancy penalty to uncertainty and embedding-space coverage.
+(ii) We evaluate it against four baselines on a recent 32-class benchmark with spatially disjoint regions, at
+low budgets, over three splits and three seeds. (iii) We run every strategy with the same Vision Transformer
+trained from scratch and initialised from SpectralEarth. We report the outcome as it is: SCC matches the
+strongest baseline, BADGE, and improves on it only at the smallest budgets with the pretrained model, and
+pretraining on satellite data does not help on this airborne data set.
+
+\section{Related Work}
+\label{sec:related}
+\textbf{Active learning in remote sensing.} Early work with SVMs established that a batch should be both
+uncertain and diverse \cite{tuia2011,demir2011}. Deep AL for hyperspectral classification followed with CNNs
+and Bayesian uncertainty \cite{liu2017,haut2018}. Spatial information has entered mainly through superpixels
+that spread queries over image regions \cite{liu2019} and spatially explicit selection for crop mapping
+\cite{kaijage2024}. Ahmad et al.\ \cite{ahmad2022} combined active transfer learning with disjoint training
+and test samples for a 3D-CNN. For multispectral imagery, Pogorzelski et al.\ \cite{pogorzelski2025} compared
+contrastive pretraining with diversity, confidence and cold-start strategies. To our knowledge, no AL study
+uses hyperspectral foundation-model embeddings.
+
+\textbf{Coverage and hybrid selection.} Core-Set minimises the largest distance from any unlabelled point to
+the labelled set \cite{sener2018}. Hacohen et al.\ \cite{hacohen2022} showed that representative samples win at
+low budgets and uncertain ones at high budgets; ProbCover maximises the coverage of fixed-radius balls in a
+self-supervised embedding space \cite{yehuda2022}. BADGE balances uncertainty and diversity by k-means++
+seeding on gradient embeddings \cite{ash2020}. All treat samples as independent of their map positions.
+
+\section{Method}
+\label{sec:method}
+\subsection{Setup}
+Let $\mathcal{P}$ be the query pool, $\mathcal{L}\subset\mathcal{P}$ the labelled set and $f_\theta$ the
+classifier. Each pixel $x$ has a fixed embedding $z_x$ from a frozen foundation model and a map position
+$g_x$ in metres. In every round, $f_\theta$ is trained on $\mathcal{L}$, a batch
+$\mathcal{B}\subset\mathcal{P}\setminus\mathcal{L}$ of $b$ pixels is selected, its labels are revealed and
+$\mathcal{L}\leftarrow\mathcal{L}\cup\mathcal{B}$. Validation and test regions never enter selection.
+
+\subsection{Selection score}
+Selection operates on a random candidate set $\mathcal{M}\subset\mathcal{P}\setminus\mathcal{L}$. Let
+$\mathcal{S}$ be $\mathcal{L}$ together with the pixels already chosen for the current batch. A candidate is
+scored as
+\begin{equation}
+s(x)=\alpha\,u(x)+\beta\,\Delta_{\mathrm{cov}}(x\mid\mathcal{S})-\gamma\,r(x\mid\mathcal{S}),
+\label{eq:score}
+\end{equation}
+with $\alpha,\beta,\gamma\ge 0$ and every term in $[0,1]$.
+
+\textbf{Uncertainty.} $u(x)$ is the predictive entropy of $f_\theta$ at $x$, divided by $\log C$ for $C$
+classes.
+
+\textbf{Coverage gain.} With the Gaussian kernel
+$k(z,z')=\exp(-\lVert z-z'\rVert^2/2\sigma_z^2)$, the coverage of the candidates by $\mathcal{S}$ is the
+facility-location function $F(\mathcal{S})=\sum_{m\in\mathcal{M}}\max_{s\in\mathcal{S}}k(z_m,z_s)$, and
+\begin{equation}
+\Delta_{\mathrm{cov}}(x\mid\mathcal{S})=\frac{F(\mathcal{S}\cup\{x\})-F(\mathcal{S})}
+{\max_{x'\in\mathcal{M}}\bigl[F(\mathcal{S}\cup\{x'\})-F(\mathcal{S})\bigr]}.
+\label{eq:cov}
+\end{equation}
+$F$ is monotone and submodular, so the gain is non-negative and shrinks as similar pixels are added.
+
+\textbf{Spatial--spectral redundancy.} A candidate is redundant only if some pixel of $\mathcal{S}$ is close
+to it both on the map and in embedding space:
+\begin{equation}
+r(x\mid\mathcal{S})=\max_{s\in\mathcal{S}}
+\exp\!\Bigl(-\frac{\lVert g_x-g_s\rVert^2}{2\sigma_g^2}\Bigr)\,k(z_x,z_s).
+\label{eq:red}
+\end{equation}
+The product leaves two kinds of pixels unpenalised: neighbours of different materials, such as a road edge
+next to grass, and similar materials far apart. $\sigma_g$ sets the spatial range.
+
+\subsection{Greedy batch construction}
+The batch is built one pixel at a time: $x^\ast=\arg\max_{x}s(x)$ is added to $\mathcal{S}$, then
+$\Delta_{\mathrm{cov}}$ and $r$ are recomputed for the remaining candidates, until $b$ pixels are chosen, so
+later picks account for earlier ones in the same batch. With the $|\mathcal{M}|\times|\mathcal{M}|$ kernel
+matrix on a GPU, one update is a single matrix operation. $\sigma_z$ is the median pairwise distance of the
+$\ell_2$-normalised embeddings; $\beta$, $\gamma$ and $\sigma_g$ are tuned on validation regions.
+
+\section{Experimental Setup}
+\label{sec:setup}
+\textbf{Data.} The Toulouse Hyperspectral Data Set \cite{thoreau2024} contains airborne AisaFENIX images at
+1~m resolution with 310 bands and about 380,000 labelled pixels in 32 strongly imbalanced land-cover classes,
+released with eight spatially disjoint splits. We use splits 2, 3 and 4, in which every class occurs in every
+subset, and merge each split's training set and labelled pool into one query pool of 162,000 to 191,000
+pixels. Test sets hold 146,000 to 166,000 pixels and lie at least 15~m from the pool. Ten pixels per class
+from the validation regions form a small validation set used only for tuning. Inputs are single pixel
+spectra, the main protocol of the data set, so no input patch can cross between regions.
+
+\textbf{Model.} We use the SpectralEarth spectral ViT-S \cite{braham2025,dosovitskiy2021} with a linear head,
+either with random initialisation (\emph{scratch}) or initialised from the SpectralEarth DINO checkpoint
+\cite{caron2021} (\emph{pretrained}). Spectra are resampled to the 202 EnMAP band centres; 182 are covered by
+the airborne sensor and the remaining 20 are set to the pretraining mean. Each spectrum is repeated into an
+$8\times 8$ patch to match the model input. In every round the model is trained again from its starting
+weights for 300 steps of AdamW (batch 256, weight decay 0.05, one-cycle schedule, class-weighted
+cross-entropy), with learning rate $3\times10^{-4}$ from scratch and $10^{-4}$ pretrained; the latter was
+chosen on validation data in full-label training.
+
+\textbf{Protocol.} Each run starts from one random labelled pixel per class (32 labels) and adds $b=32$ pixels
+per round for 15 rounds, up to 512 labels, which is 0.3\% of the pool. A first protocol with 320 to 2,320
+labels was discarded because all curves were already flat. Every round, $|\mathcal{M}|=20{,}000$ candidates
+are drawn at random. We report macro-F1 on the full test set at each budget and its mean over the 16
+evaluation points, the area under the learning curve (AULC), as mean $\pm$ standard deviation over 3 splits
+$\times$ 3 seeds. Runs with the same split and seed share the seed set, so methods are also compared in pairs.
+
+\textbf{Strategies.} Random; Entropy; BADGE \cite{ash2020}; ProbCover \cite{yehuda2022} with the radius from
+its 95\% purity rule; and SCC. ProbCover and SCC use the same frozen, $\ell_2$-normalised SpectralEarth
+embeddings for both initialisations of the classifier. SCC was tuned on split 2 with the scratch model, by the
+validation AULC of 14 settings ($\beta\in\{0.5,1\}$, $\gamma\in\{0,0.5,1,2\}$, $\sigma_g\in\{10,30\}$~m, two
+seeds); the selected setting, $\alpha=1$, $\beta=0.5$, $\gamma=0.5$, $\sigma_g=30$~m, is used unchanged for
+both initialisations and all splits. The validation scores of the 14 settings span 0.594 to 0.625, about the
+size of the seed-to-seed variation, so the choice is not sharp.
+
+\begin{table*}[t]
+\centering
+\caption{Test macro-F1 on Toulouse, mean $\pm$ standard deviation over 3 splits $\times$ 3 seeds. AULC is the
+mean over the 16 budgets from 32 to 512 labels. Best mean per column and initialisation in bold.}
+\label{tab:main}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Initialisation & Strategy & 64 labels & 128 labels & 256 labels & 512 labels & AULC \\
+\midrule
+Scratch & Random & $.479\pm.026$ & $.530\pm.024$ & $.564\pm.036$ & $.604\pm.028$ & $.552\pm.024$ \\
+ & Entropy & $.453\pm.033$ & $.472\pm.035$ & $.554\pm.022$ & $.642\pm.034$ & $.552\pm.025$ \\
+ & ProbCover & $.488\pm.028$ & $.512\pm.033$ & $.527\pm.044$ & $.570\pm.032$ & $.527\pm.030$ \\
+ & BADGE & $\mathbf{.497}\pm.023$ & $.580\pm.023$ & $\mathbf{.640}\pm.031$ & $\mathbf{.666}\pm.021$ & $\mathbf{.614}\pm.013$ \\
+ & SCC (ours) & $\mathbf{.497}\pm.023$ & $\mathbf{.593}\pm.024$ & $.635\pm.026$ & $.662\pm.030$ & $.610\pm.017$ \\
+\midrule
+Pretrained & Random & $.438\pm.027$ & $.503\pm.025$ & $.512\pm.020$ & $.549\pm.026$ & $.503\pm.017$ \\
+ & Entropy & $.404\pm.025$ & $.455\pm.035$ & $.502\pm.034$ & $.565\pm.030$ & $.493\pm.015$ \\
+ & ProbCover & $.456\pm.023$ & $.480\pm.024$ & $.500\pm.031$ & $.512\pm.024$ & $.490\pm.022$ \\
+ & BADGE & $.456\pm.024$ & $.510\pm.027$ & $\mathbf{.572}\pm.023$ & $\mathbf{.610}\pm.024$ & $.549\pm.016$ \\
+ & SCC (ours) & $\mathbf{.476}\pm.024$ & $\mathbf{.542}\pm.029$ & $.562\pm.027$ & $.581\pm.018$ & $\mathbf{.551}\pm.014$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_curves}
+\caption{Test macro-F1 against the number of labelled pixels, mean over 3 splits $\times$ 3 seeds; shaded
+bands show $\pm 1$ standard deviation for SCC and BADGE. The dotted line is the same model trained on all
+pool labels.}
+\label{fig:curves}
+\end{figure*}
+
+\section{Results and Discussion}
+\label{sec:results}
+\textbf{SCC against the baselines.} Table~\ref{tab:main} and Fig.~\ref{fig:curves} show two groups. BADGE and
+SCC are clearly best; Random, Entropy and ProbCover follow 0.05 to 0.09 AULC behind. SCC exceeds Random by
+0.058 AULC from scratch and 0.048 pretrained, and at every budget from 128 labels on in at least 7 of the 9
+paired runs. Against BADGE there is no overall difference: the paired AULC difference (SCC minus BADGE) is
+$-0.004\pm0.016$ from scratch, with SCC ahead in 4 of 9 runs, and $+0.001\pm0.013$ pretrained, ahead in 5 of
+9. From scratch, both reach 0.66 macro-F1 with 512 labels, 96\% of the 0.691 obtained with all pool labels.
+
+\textbf{Where SCC helps and where it does not.} With the pretrained model, SCC is ahead of BADGE at small
+budgets: by 0.049 at 96 labels (9 of 9 runs), 0.033 at 128 (7 of 9) and 0.038 at 160 (8 of 9). On the mean
+curves, BADGE needs 192 labels to pass the 0.533 that SCC reaches with 96. The order then reverses, and at 512
+labels BADGE is ahead by 0.028 in all 9 runs. From scratch there is no consistent pattern at any budget. The
+early advantage was not a planned comparison, so we regard it as a pattern to confirm. It agrees with the
+observation that coverage suits low budgets and uncertainty high ones \cite{hacohen2022}: ProbCover, which
+uses the same frozen embeddings without uncertainty, is competitive only up to 64 labels and then flattens,
+and the coverage term of SCC, computed in a space that does not adapt as labels arrive, plausibly loses value
+in the same way.
+
+\textbf{The spatial term spreads queries but does not add accuracy.} After three rounds, the median distance
+from a queried pixel to its nearest queried neighbour is 103 to 114~m for SCC, 50 to 53~m for BADGE, 37~m for
+Random and 5~m for Entropy; no SCC query lies within 5~m of another, against 4\% for BADGE and about half for
+Entropy. After 15 rounds the medians are 28~m for SCC and 11 to 13~m for BADGE. The penalty therefore does
+what it was designed to do. The number of classes among the first 96 queries is, however, the same for SCC
+and BADGE (24 to 25 of 32, against 23 for Random and 13 to 15 for Entropy): gradient-space diversity already
+avoids the worst redundancy on this data set, and the extra spread gives no measurable gain. In the tuning
+runs on split 2 (two seeds), removing the spatial term changed AULC by $-0.022$ from scratch and $+0.006$
+pretrained, which is inconclusive; a three-split component analysis is left for future work.
+
+\textbf{Effect of pretraining.} SpectralEarth initialisation lowers AULC for every strategy, by 0.04 to 0.07,
+and also with all pool labels (0.664 against 0.691). It does not change the ranking of the strategies. The
+likely causes are specific to our setting: the model was pretrained on 30~m EnMAP imagery and is applied to
+1~m airborne spectra, 20 of its 202 input bands are missing, and repeating one spectrum over the patch
+removes the spatial context the model was trained on. The result should not be read as evidence against
+hyperspectral foundation models in general.
+
+\textbf{Cost.} With 20,000 candidates, selection takes 1 to 2~s per round for SCC and about 1~s for BADGE,
+against 30 to 45~s of training per round on one V100 GPU.
+
+\textbf{Limitations.} One data set and one foundation model; pixel inputs without spatial context; labels
+revealed from existing ground truth instead of an annotator; three of the eight splits; hyperparameters tuned
+on one of the three evaluated splits (on validation regions only); and a full-label reference below the 0.77
+macro-F1 reported for the best tuned baseline of the data set authors \cite{thoreau2024}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We proposed a batch active learning criterion that conditions embedding-space coverage on map distance and
+tested it under spatially disjoint evaluation at budgets up to 512 labels. It matches BADGE, clearly improves
+on Random, Entropy and ProbCover, and is more label-efficient than BADGE only below about 160 labels with a
+pretrained model. Spreading queries on the map is not sufficient to beat gradient-based diversity, and
+SpectralEarth pretraining does not transfer to 1~m airborne spectra used pixel by pixel. Future work will
+test the criterion on EnMAP data, where the sensor matches the foundation model, with patch inputs and with
+embeddings that are updated as labels arrive.
+
+\section*{Acknowledgment}
+The numerical calculations reported in this paper were fully performed at TUBITAK ULAKBIM, High Performance
+and Grid Computing Center (TRUBA resources). The authors used Claude (Anthropic), a generative AI assistant, to help write the experiment and
+analysis code and to draft and edit the text of all sections of this paper. The authors reviewed and
+verified all content and take full responsibility for it.
+
+% TODO before submission: add volume, issue and pages from each publisher page; replace "et al." by full
+% author lists where IEEE style requires it.
+\begin{thebibliography}{99}
+\small
+\bibitem{tuia2011} D. Tuia, M. Volpi, L. Copa, M. Kanevski, and J. Mu\~noz-Mar\'i, ``A survey of active
+learning algorithms for supervised remote sensing image classification,'' \emph{IEEE J. Sel. Topics Signal
+Process.}, 2011.
+\bibitem{demir2011} B. Demir, C. Persello, and L. Bruzzone, ``Batch-mode active-learning methods for the
+interactive classification of remote sensing images,'' \emph{IEEE Trans. Geosci. Remote Sens.}, 2011.
+\bibitem{braham2025} N. A. A. Braham, C. M. Albrecht, J. Mairal, et al., ``SpectralEarth: Training
+hyperspectral foundation models at scale,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, 2025.
+\bibitem{wang2025} D. Wang, M. Hu, Y. Jin, et al., ``HyperSIGMA: Hyperspectral intelligence comprehension
+foundation model,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, 2025.
+\bibitem{gupte2024} S. R. Gupte, J. Aklilu, J. J. Nirschl, and S. Yeung-Levy, ``Revisiting active learning in
+the era of vision foundation models,'' arXiv:2401.14555, 2024.
+\bibitem{liang2017} J. Liang, J. Zhou, Y. Qian, et al., ``On the sampling strategy for evaluation of
+spectral-spatial methods in hyperspectral image classification,'' \emph{IEEE Trans. Geosci. Remote Sens.},
+2017.
+\bibitem{nalepa2019} J. Nalepa, M. Myller, and M. Kawulok, ``Validating hyperspectral image segmentation,''
+\emph{IEEE Geosci. Remote Sens. Lett.}, 2019.
+\bibitem{taskin2026} G. Ta\c{s}k{\i}n, R. H\"ansch, M. Ahmad, et al., ``Illusions of progress?: Why
+hyperspectral deep learning needs modern benchmarks,'' \emph{IEEE Geosci. Remote Sens. Mag.}, 2026.
+\bibitem{sener2018} O. Sener and S. Savarese, ``Active learning for convolutional neural networks: A core-set
+approach,'' in \emph{Proc. ICLR}, 2018.
+\bibitem{yehuda2022} O. Yehuda, A. Dekel, G. Hacohen, and D. Weinshall, ``Active learning through a covering
+lens,'' in \emph{Proc. NeurIPS}, 2022.
+\bibitem{ash2020} J. T. Ash, C. Zhang, A. Krishnamurthy, J. Langford, and A. Agarwal, ``Deep batch active
+learning by diverse, uncertain gradient lower bounds,'' in \emph{Proc. ICLR}, 2020.
+\bibitem{liu2017} P. Liu, H. Zhang, and K. B. Eom, ``Active deep learning for classification of hyperspectral
+images,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, 2017.
+\bibitem{haut2018} J. M. Haut, M. E. Paoletti, J. Plaza, J. Li, and A. Plaza, ``Active learning with
+convolutional neural networks for hyperspectral image classification using a new Bayesian approach,''
+\emph{IEEE Trans. Geosci. Remote Sens.}, 2018.
+\bibitem{liu2019} C. Liu, J. Li, and L. He, ``Superpixel-based semisupervised active learning for
+hyperspectral image classification,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, 2019.
+\bibitem{kaijage2024} B. Kaijage, M. Belgiu, and W. Bijker, ``Spatially explicit active learning for crop-type
+mapping from satellite image time series,'' \emph{Sensors}, 2024.
+\bibitem{ahmad2022} M. Ahmad, U. Ghous, D. Hong, A. M. Khan, et al., ``A disjoint samples-based 3D-CNN with
+active transfer learning for hyperspectral image classification,'' \emph{IEEE Trans. Geosci. Remote Sens.},
+2022.
+\bibitem{pogorzelski2025} D. Pogorzelski, P. P. Arlinghaus, et al., ``Comparing active learning for satellite
+imagery: Contrastive learning, diversity, confidence sampling, and cold start strategies,'' \emph{IEEE J. Sel.
+Topics Appl. Earth Observ. Remote Sens.}, 2025.
+\bibitem{hacohen2022} G. Hacohen, A. Dekel, and D. Weinshall, ``Active learning on a budget: Opposite
+strategies suit high and low budgets,'' in \emph{Proc. ICML}, 2022.
+\bibitem{thoreau2024} R. Thoreau, L. Risser, V. Achard, B. Berthelot, et al., ``Toulouse hyperspectral data
+set: A benchmark data set to assess semi-supervised spectral representation learning and pixel-wise
+classification techniques,'' \emph{ISPRS J. Photogramm. Remote Sens.}, 2024.
+\bibitem{dosovitskiy2021} A. Dosovitskiy, L. Beyer, A. Kolesnikov, et al., ``An image is worth 16x16 words:
+Transformers for image recognition at scale,'' in \emph{Proc. ICLR}, 2021.
+\bibitem{caron2021} M. Caron, H. Touvron, I. Misra, et al., ``Emerging properties in self-supervised vision
+transformers,'' in \emph{Proc. ICCV}, 2021.
+\end{thebibliography}
+
+\end{document}
